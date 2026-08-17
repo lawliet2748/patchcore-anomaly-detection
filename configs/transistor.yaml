@@ -1,0 +1,24 @@
+# Config for PatchCore on MVTec AD / transistor.
+# Every path/hyperparameter a run depends on lives here so a run is fully
+# reproducible from (git commit + this file), not from whatever was
+# hardcoded at the time.
+
+data:
+  root: data/transistor
+  image_size: 224           # matches the ImageNet-pretrained backbone's native scale
+  batch_size: 16
+  num_workers: 0    # dataset is tiny (213 train images); worker-process spawn
+                    # overhead (esp. on Windows) dwarfs any load-time saved
+
+model:
+  layers: [layer2, layer3]  # mid-level ResNet features: local detail, low ImageNet-class bias
+  coreset_ratio: 0.01       # fraction of extracted patches kept in the memory bank
+
+train:
+  seed: 42
+  device: cuda              # falls back to cpu automatically if unavailable
+
+output:
+  checkpoint_dir: outputs/checkpoints
+  figures_dir: outputs/figures
+  run_name: transistor_patchcore

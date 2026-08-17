@@ -1,0 +1,4 @@
+[tool.pytest.ini_options]
+# repo root has no __init__.py, so pytest's default rootdir detection won't
+# put it on sys.path -- `import src...` in tests needs this explicitly.
+pythonpath = ["."]

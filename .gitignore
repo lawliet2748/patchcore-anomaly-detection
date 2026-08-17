@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual envs
+venv/
+.venv/
+
+# Dataset (downloaded separately, see data/README.md)
+data/*
+!data/README.md
+
+# Trained weights / large artifacts
+outputs/checkpoints/*
+!outputs/checkpoints/.gitkeep
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

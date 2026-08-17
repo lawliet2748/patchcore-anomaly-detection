@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install CPU-only deps (no GPU runner, and CI doesn't need one)
+        # versions pinned to match requirements.txt; torch/torchvision use the
+        # CPU wheel index instead of the cu126 one since there's no GPU here
+        run: |
+          pip install torch==2.13.0 torchvision==0.28.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install numpy==2.2.6 pillow==12.2.0 scikit-learn==1.7.2 matplotlib==3.10.9 \
+            opencv-python-headless==5.0.0.93 PyYAML==6.0.3 ruff==0.16.2 pytest==8.4.2
+
+      - name: Lint
+        run: ruff check src/ scripts/ tests/
+
+      - name: Test
+        run: pytest tests/ -v
