@@ -16,13 +16,6 @@ Unsupervised anomaly detection on industrial images (MVTec AD, `transistor` cate
 - [Reproducing This Project](#reproducing-this-project)
 - [Future Work](#future-work)
 
-## Motivation
-
-I work as an RD engineer at a semiconductor company, where part of my job touches final-test inspection — including visual checks around the test socket that a die/package sits in during electrical test. Real production defects there tend to be subtle (fine scratches, slight misalignment, marginal contact wear) — noticeably harder than the defect types in this public dataset. I can't share proprietary data or internal tooling, so this project reproduces the underlying technique end-to-end on a public dataset, [MVTec AD](https://www.mvtec.com/company/research/datasets/mvtec-ad), as a from-scratch demonstration of the method rather than a claim that it matches production-grade sensitivity.
-
-The `transistor` category was chosen specifically because it's the closest public analog to component-level inspection: a discrete electronic part imaged from above, with defect types (bent/cut leads, case damage, misplacement) that map onto real inspection failure modes, including the small position/rotation variation between shots that shows up in real inspection setups too.
-
-This project is a follow-up to [`mvtec-anomaly-detection`](https://github.com/lawliet2748/mvtec-anomaly-detection), where I built a from-scratch reconstruction-error autoencoder on the same category and category split. That baseline scored 0.696 AUROC and, per its own analysis, was capped by an assumption that doesn't hold for `transistor`: it compares reconstruction to input pixel-by-pixel, so it's sensitive to the position/rotation variation between shots. PatchCore is the direct answer to that limitation — see [Results](#results) for the head-to-head number.
 
 ## Method
 
